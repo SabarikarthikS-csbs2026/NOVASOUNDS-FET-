@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaSound Pro | Wireless Headphones</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #171923;
+      background: #fbfaf8;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: 0 auto; }
+
+    .site-header { background: #fbfaf8; border-bottom: 1px solid #ece9e4; }
+    .navbar {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 1.45rem; font-weight: 800; letter-spacing: -1px; }
+    .logo span { color: #e46f45; }
+    .nav-links { display: flex; gap: 32px; color: #62636b; font-size: .92rem; }
+    .nav-links a:hover, .text-link:hover { color: #e46f45; }
+
+    .hero {
+      min-height: 590px; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 48px; padding: 65px 0 75px;
+    }
+    .eyebrow {
+      color: #e46f45; font-size: .72rem; font-weight: 800;
+      letter-spacing: 2px; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(3.2rem, 6vw, 5.4rem); line-height: .99;
+      letter-spacing: -4px; margin-bottom: 24px;
+    }
+    h1 span, .section-heading h2 span, .buy-section h2 span { color: #e46f45; }
+    .hero-description { max-width: 460px; color: #666873; font-size: 1.05rem; margin-bottom: 30px; }
+    .hero-actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
+    .button {
+      display: inline-block; padding: 14px 23px; border-radius: 7px;
+      font-weight: 700; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: white; background: #e46f45; }
+    .button-primary:hover { background: #c95b35; }
+    .text-link { font-weight: 700; font-size: .92rem; }
+    .text-link span { margin-left: 6px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 38px; color: #777983; font-size: .82rem; }
+    .rating { color: #e5a13c; letter-spacing: 2px; }
+    .hero-visual { min-height: 420px; position: relative; display: grid; place-items: center; }
+    .image-glow { position: absolute; width: 82%; aspect-ratio: 1; border-radius: 50%; background: #f5dfd3; }
+    .hero-visual img {
+      position: relative; width: 100%; height: 390px; object-fit: cover;
+      border-radius: 48% 48% 18px 18px; box-shadow: 0 24px 60px rgba(44,30,22,.14);
+    }
+    .floating-label {
+      position: absolute; bottom: 24px; left: -18px; padding: 13px 17px;
+      border-radius: 8px; background: white; box-shadow: 0 10px 30px rgba(0,0,0,.1);
+      font-size: .82rem; font-weight: 700;
+    }
+    .label-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #e46f45; }
+
+    .feature-strip { background: #242633; color: white; }
+    .strip-grid {
+      min-height: 125px; display: grid; grid-template-columns: repeat(3,1fr);
+      align-items: center; text-align: center;
+    }
+    .strip-grid div { display: flex; flex-direction: column; gap: 3px; }
+    .strip-grid strong { font-size: 1.35rem; }
+    .strip-grid span { color: #c1c2c9; font-size: .85rem; }
+
+    .features-section { padding: 105px 0 110px; }
+    .section-heading { max-width: 570px; margin-bottom: 45px; }
+    .section-heading h2, .buy-section h2, .about-copy h2 {
+      font-size: clamp(2.5rem,4vw,3.8rem); line-height: 1.05;
+      letter-spacing: -2px; margin-bottom: 17px;
+    }
+    .section-heading > p:last-child, .about-copy > p:not(.eyebrow) { color: #6d6e77; }
+    .feature-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .feature-card { padding: 30px; background: white; border: 1px solid #eeeae5; border-radius: 12px; }
+    .feature-icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      margin-bottom: 22px; border-radius: 12px; background: #fff0e9;
+      color: #e46f45; font-size: 1.6rem;
+    }
+    .feature-card h3 { margin-bottom: 10px; font-size: 1.1rem; }
+    .feature-card p { color: #73747d; font-size: .92rem; }
+
+    .about-section { padding: 85px 0; background: #f2eee9; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 75px; }
+    .about-image img { display: block; width: 100%; height: 370px; object-fit: cover; border-radius: 12px; }
+    .about-copy > p:not(.eyebrow) { margin-bottom: 25px; max-width: 430px; }
+
+    .buy-section {
+      padding: 100px 0; display: flex; align-items: center;
+      justify-content: space-between; gap: 40px;
+    }
+    .buy-description { color: #73747d; }
+    .buy-card {
+      width: min(330px,100%); padding: 30px; background: white;
+      border: 1px solid #eeeae5; border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(30,25,20,.06);
+    }
+    .price-label { color: #777983; font-size: .7rem; font-weight: 800; letter-spacing: 1.5px; }
+    .price { margin: 7px 0; font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; }
+    .price-note { color: #85858c; font-size: .75rem; margin-bottom: 22px; }
+    .button-full { display: block; text-align: center; }
+
+    .footer { padding: 25px 0; background: #242633; color: white; }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-content p { color: #c1c2c9; font-size: .8rem; }
+
+    @media (max-width: 760px) {
+      .nav-links { gap: 14px; font-size: .8rem; }
+      .hero { grid-template-columns: 1fr; gap: 35px; padding-top: 55px; }
+      .hero-visual { min-height: 300px; }
+      .hero-visual img { height: 300px; }
+      .floating-label { left: 0; }
+      .feature-cards { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 35px; }
+      .about-image img { height: 280px; }
+      .buy-section { flex-direction: column; align-items: flex-start; }
+      .buy-card { width: 100%; }
+    }
+    @media (max-width: 430px) {
+      .navbar { align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; padding: 15px 0; }
+      .nav-links { width: 100%; justify-content: space-between; }
+      h1 { letter-spacing: -2px; }
+      .strip-grid { gap: 15px; padding: 22px 0; }
+      .strip-grid strong { font-size: 1rem; }
+      .strip-grid span { font-size: .7rem; }
+      .footer-content { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="logo" href="#">nova<span>sound</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#buy">Buy now</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">INTRODUCING NOVASOUND PRO</p>
+        <h1>Hear every<br><span>little detail.</span></h1>
+        <p class="hero-description">
+          Meet your new everyday headphones. Rich, balanced sound,
+          a comfortable fit and a battery that keeps the music going.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#buy">Explore the sound</a>
+          <a class="text-link" href="#features">Discover features <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="rating">★★★★★</span>
+          <span>Made for your everyday soundtrack</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="image-glow"></div>
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1100&q=85" alt="Wireless over-ear headphones">
+        <div class="floating-label"><span class="label-dot"></span>Deep, detailed sound</div>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <div class="container strip-grid">
+        <div><strong>30 hours</strong><span>Battery life</span></div>
+        <div><strong>Soft fit</strong><span>All-day comfort</span></div>
+        <div><strong>Clear calls</strong><span>Built-in microphone</span></div>
+      </div>
+    </section>
+
+    <section class="features-section container" id="features">
+      <div class="section-heading">
+        <p class="eyebrow">THE DETAILS MATTER</p>
+        <h2>Your sound.<br><span>Your way.</span></h2>
+        <p>Thoughtful features make every playlist, podcast and call feel better.</p>
+      </div>
+      <div class="feature-cards">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">♫</div>
+          <h3>Immersive audio</h3>
+          <p>Enjoy rich, balanced sound that brings more life to what you love.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">◷</div>
+          <h3>Long-lasting battery</h3>
+          <p>Keep listening throughout your day with up to 30 hours of playback.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⌁</div>
+          <h3>Comfort-first design</h3>
+          <p>Soft ear cushions and a lightweight design made for daily listening.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=85" alt="Close-up of headphones">
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">MADE TO MOVE WITH YOU</p>
+          <h2>From the first track<br>to the last call.</h2>
+          <p>At your desk, on your commute or taking a break, NovaSound Pro is designed to fit naturally into your day.</p>
+          <a class="text-link" href="#buy">Make it yours <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="buy-section container" id="buy">
+      <div>
+        <p class="eyebrow">READY WHEN YOU ARE</p>
+        <h2>Make room for<br><span>better sound.</span></h2>
+        <p class="buy-description">NovaSound Pro wireless headphones</p>
+      </div>
+      <div class="buy-card">
+        <p class="price-label">INTRODUCTORY PRICE</p>
+        <p class="price">₹4,999</p>
+        <p class="price-note">Illustrative price for this demo webpage</p>
+        <a class="button button-primary button-full" href="mailto:hello@example.com?subject=NovaSound%20Pro%20Enquiry">Enquire now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <a class="logo" href="#">nova<span>sound</span></a>
+      <p>© 2026 NovaSound. Demo product landing page.</p>
+    </div>
+  </footer>
+</body>
+</html>
